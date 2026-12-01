@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">drobne</string>
+    <string name="title_activity_main">drobne</string>
+    <string name="package_name">app.drobne.feed</string>
+    <string name="custom_url_scheme">app.drobne.feed</string>
+</resources>

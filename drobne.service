@@ -1,0 +1,10 @@
+[Unit]
+Description=Drobne - lekki feed zamiast X
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u %h/Projects/drobne/server.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install pytest ruff
+      - run: ruff check server.py tests
+      - run: pytest -q
+      - name: JavaScript syntax and tests
+        run: |
+          for f in www/*.js desktop/*.cjs scripts/*.mjs; do node --check "$f"; done
+          npm test

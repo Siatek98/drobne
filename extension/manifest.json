@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Drobne zamiast X",
+  "version": "0.1",
+  "description": "Przekierowuje x.com i twitter.com na lokalny feed Drobne.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["*://*.x.com/*", "*://x.com/*", "*://*.twitter.com/*", "*://twitter.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "redirect", "enabled": true, "path": "rules.json" }]
+  }
+}
